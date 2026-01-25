@@ -1,3 +1,8 @@
 /.terraform
 /.terraform.lock.hcl
 /wordpress_key_pair.pem
+.terraform.tfstate.lock.info
+localstack_providers_override.tf
+terraform.tfstate
+*.yml
+.git

@@ -1,5 +1,5 @@
 resource "aws_instance" "wordpress_instance_1" {
-  ami                         = "ami-df5de72bdb3b" # Example AMI ID, replace with a valid one
+  ami                         = "ami-07ff62358b87c7116"
   instance_type               = "t2.micro"
   key_name                    = aws_key_pair.wordpress_key_pair.key_name
   vpc_security_group_ids      = [aws_security_group.wordpress_sg.id]
@@ -9,10 +9,9 @@ resource "aws_instance" "wordpress_instance_1" {
     Name = "WordPress_Instance_1"
   }
   user_data = file("ec2_user_data.sh")
-  
 }
 resource "aws_instance" "wordpress_instance_2" {
-  ami                         = "ami-df5de72bdb3b" # Example AMI ID, replace with a valid one
+  ami                         = "ami-07ff62358b87c7116"
   instance_type               = "t2.micro"
   key_name                    = aws_key_pair.wordpress_key_pair.key_name
   vpc_security_group_ids      = [aws_security_group.wordpress_sg.id]
@@ -36,12 +35,19 @@ resource "aws_security_group" "wordpress_sg" {
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
+  ingress {
+    from_port   = 8
+    to_port     = 0
+    protocol    = "icmp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 
   ingress {
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
+    security_groups = [aws_security_group.wordpress_lb_sg.id]
   }
 
   egress {
